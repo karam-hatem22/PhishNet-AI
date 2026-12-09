@@ -1,0 +1,38 @@
+# Node.js dependencies
+node_modules/
+npm-debug.log*
+
+# Environment variables (keep secrets out of Git)
+.env
+**/.env
+!.env.example
+!**/.env.example
+
+# Python virtual environments & cache
+.venv/
+**/.venv/
+venv/
+**/venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Runtime uploads & local SQLite databases
+uploads/
+**/uploads/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Trained ML model artifacts (auto-trained on first run if missing)
+*.pkl
+*.joblib
+
+# Large dataset (>100 MB GitHub limit)
+network-analyzer/ml/UNSW-NB15_1.csv
+
+# Documents / OS / logs
+*.pdf
+*.log
+.DS_Store
+Thumbs.db

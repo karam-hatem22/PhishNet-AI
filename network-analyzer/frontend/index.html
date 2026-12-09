@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishNet AI — Network Analyzer</title>
+    <meta name="description"
+        content="Standalone Network Security Analyzer: IP lookup, DNS analysis, SSL certificate check, and HTTP security headers — powered by Gemini AI.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-grid"></div>
+    <div class="scanline"></div>
+
+    <!-- Unified Tool Navbar -->
+    <nav class="tool-navbar">
+        <div class="tool-navbar-inner">
+            <a href="/" class="tool-nav-btn">
+                <i class="fas fa-link"></i>
+                <span>URL Analyzer</span>
+            </a>
+            <a href="/file-analyzer" class="tool-nav-btn">
+                <i class="fas fa-file-shield"></i>
+                <span>File Analyzer</span>
+            </a>
+            <a href="/network-analyzer" class="tool-nav-btn active">
+                <i class="fas fa-network-wired"></i>
+                <span>Network Analyzer</span>
+            </a>
+            <a href="/text-analyzer" class="tool-nav-btn" id="navTextBtn">
+                <i class="fas fa-file-alt"></i>
+                <span>Text Analyzer</span>
+            </a>
+            <a href="/email-analyzer" class="tool-nav-btn" id="navEmailBtn">
+                <i class="fas fa-envelope"></i>
+                <span>Email Analyzer</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <img src="logo.jpg" alt="PhishNet AI Logo" class="logo-img">
+            <span class="logo-text">PhishNet <span class="logo-accent">AI</span></span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1 class="hero-title">Network Security Analyzer</h1>
+            <p class="hero-subtitle">Deep intelligence for IPs, DNS, and SSL</p>
+        </section>
+
+        <!-- Tool Navigation -->
+        <nav class="tab-nav" role="tablist">
+            <button class="tab-btn active" data-tab="ip" role="tab">
+                <i class="fas fa-globe"></i><span>IP Analyzer</span>
+            </button>
+            <button class="tab-btn" data-tab="dns" role="tab">
+                <i class="fas fa-database"></i><span>DNS Analysis</span>
+            </button>
+            <button class="tab-btn" data-tab="ssl" role="tab">
+                <i class="fas fa-lock"></i><span>SSL Certificate</span>
+            </button>
+            <button class="tab-btn" data-tab="headers" role="tab">
+                <i class="fas fa-shield-alt"></i><span>Sec Headers</span>
+            </button>
+        </nav>
+
+        <!-- PANELS -->
+
+        <!-- PANEL: IP LOOKUP -->
+        <div class="tool-panel active" id="panel-ip">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-globe"></i> IP Address Analyzer</div>
+                <div class="card-desc">Analyze any IPv4 or IPv6 address. Detects geolocation, ISP, and uses Gemini AI
+                    for
+                    threat intelligence.</div>
+
+                <div class="engine-selector">
+                    <label class="engine-radio">
+                        <input type="radio" name="ip-method" value="api">
+                        <span><i class="fas fa-network-wired"></i> API</span>
+                    </label>
+                    <label class="engine-radio">
+                        <input type="radio" name="ip-method" value="ml">
+                        <span><i class="fas fa-brain"></i> Machine Learning Model</span>
+                    </label>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="input-ip" placeholder="e.g. 8.8.8.8 or 2001:4860:4860::8888"
+                        autocomplete="off">
+                    <button class="btn-primary" id="btn-ip-scan"><i class="fas fa-search"></i> Analyze</button>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn-secondary"
+                        onclick="document.getElementById('input-ip').value='8.8.8.8'; document.getElementById('btn-ip-scan').click();">Google
+                        DNS</button>
+                    <button class="btn-secondary"
+                        onclick="document.getElementById('input-ip').value='1.1.1.1'; document.getElementById('btn-ip-scan').click();">Cloudflare</button>
+                    <button class="btn-secondary"
+                        onclick="document.getElementById('input-ip').value='192.168.1.1'; document.getElementById('btn-ip-scan').click();">Private</button>
+                </div>
+
+                <!-- Loading Spinner -->
+                <div id="loading-ip" class="loading hidden">
+                    <div class="loading-ring"></div>
+                    <p class="loading-text">Analyzing IP<span class="dots"></span></p>
+                </div>
+
+                <div class="result-box" id="result-ip"></div>
+            </div>
+        </div>
+
+        <!-- PANEL: DNS -->
+        <div class="tool-panel" id="panel-dns">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-database"></i> DNS Records Analyzer</div>
+                <div class="card-desc">Retrieve and analyze DNS records (A, MX, TXT, NS). Checks for SPF/DMARC and
+                    evaluates
+                    security posture via AI.</div>
+
+                <div class="engine-selector">
+                    <label class="engine-radio">
+                        <input type="radio" name="dns-method" value="api" checked>
+                        <span><i class="fas fa-network-wired"></i> API</span>
+                    </label>
+                    <label class="engine-radio">
+                        <input type="radio" name="dns-method" value="ml">
+                        <span><i class="fas fa-brain"></i> Machine Learning Model</span>
+                    </label>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="input-dns" placeholder="e.g. google.com or example.org" autocomplete="off">
+                    <button class="btn-primary" id="btn-dns-scan"><i class="fas fa-search"></i> Analyze</button>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn-secondary"
+                        onclick="document.getElementById('input-dns').value='google.com'; document.getElementById('btn-dns-scan').click();">google.com</button>
+                    <button class="btn-secondary"
+                        onclick="document.getElementById('input-dns').value='github.com'; document.getElementById('btn-dns-scan').click();">github.com</button>
+                </div>
+
+                <!-- Loading Spinner -->
+                <div id="loading-dns" class="loading hidden">
+                    <div class="loading-ring"></div>
+                    <p class="loading-text">Analyzing DNS<span class="dots"></span></p>
+                </div>
+
+                <div class="result-box" id="result-dns"></div>
+            </div>
+        </div>
+
+        <!-- PANEL: SSL -->
+        <div class="tool-panel" id="panel-ssl">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-lock"></i> SSL/TLS Certificate Checker</div>
+                <div class="card-desc">Inspect SSL validity, expiry, and issuer. AI assesses certificate trustworthiness
+                    and hostname matching.</div>
+                <div class="input-group">
+                    <input type="text" id="input-ssl" placeholder="e.g. https://google.com" autocomplete="off">
+                    <button class="btn-primary" id="btn-ssl-scan"><i class="fas fa-lock"></i> Check SSL</button>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn-secondary"
+                        onclick="document.getElementById('input-ssl').value='https://google.com'; document.getElementById('btn-ssl-scan').click();">google.com</button>
+                    <button class="btn-secondary"
+                        onclick="document.getElementById('input-ssl').value='https://expired.badssl.com'; document.getElementById('btn-ssl-scan').click();">Expired
+                        (test)</button>
+                </div>
+
+                <!-- Loading Spinner -->
+                <div id="loading-ssl" class="loading hidden">
+                    <div class="loading-ring"></div>
+                    <p class="loading-text">Analyzing SSL<span class="dots"></span></p>
+                </div>
+
+                <div class="result-box" id="result-ssl"></div>
+            </div>
+        </div>
+
+        <!-- PANEL: SECURITY HEADERS -->
+        <div class="tool-panel" id="panel-headers">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-shield-alt"></i> HTTP Security Headers</div>
+                <div class="card-desc">Check for critical security headers: HSTS, CSP, X-Frame-Options. Provides a
+                    security
+                    grade from A+ to F.</div>
+                <div class="input-group">
+                    <input type="text" id="input-headers" placeholder="e.g. https://google.com" autocomplete="off">
+                    <button class="btn-primary" id="btn-headers-scan"><i class="fas fa-search"></i> Check
+                        Headers</button>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn-secondary"
+                        onclick="document.getElementById('input-headers').value='https://google.com'; document.getElementById('btn-headers-scan').click();">google.com</button>
+                    <button class="btn-secondary"
+                        onclick="document.getElementById('input-headers').value='https://github.com'; document.getElementById('btn-headers-scan').click();">github.com</button>
+                </div>
+
+                <!-- Loading Spinner -->
+                <div id="loading-headers" class="loading hidden">
+                    <div class="loading-ring"></div>
+                    <p class="loading-text">Analyzing Headers<span class="dots"></span></p>
+                </div>
+
+                <div class="result-box" id="result-headers"></div>
+            </div>
+        </div>
+
+    </main>
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Developed by <span class="team-name">CRYPTO DELTA TEAM</span></p>
+            <div class="footer-bottom">&copy; 2026 PhishNet AI — All Rights Reserved</div>
+        </div>
+    </footer>
+
+
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- SCRIPTS -->
+    <script>
+        const API_BASE = 'http://localhost:5001/api';
+
+        // UI Helpers
+        function showLoading(id) {
+            document.getElementById(`loading-${id}`).classList.remove('hidden');
+        }
+        function hideLoading(id) {
+            document.getElementById(`loading-${id}`).classList.add('hidden');
+        }
+
+        function toast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = `toast ${type}`;
+            el.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-triangle'}"></i>${message}`;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 3500);
+        }
+
+        // API
+        async function apiGet(endpoint) {
+            const res = await fetch(`${API_BASE}${endpoint}`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.json();
+        }
+        async function apiPost(endpoint, body) {
+            const res = await fetch(`${API_BASE}${endpoint}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.json();
+        }
+
+        // Tabs
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
+            });
+        });
+
+
+
+        // RENDERERS
+
+        function renderGenericResult(containerId, data) {
+            const box = document.getElementById(containerId);
+            const verdict = (data.verdict || 'unknown').toLowerCase();
+            const score = data.score !== undefined ? data.score : (data.riskScore ? data.riskScore / 100 : 0);
+            const displayScore = Math.round(score * 100);
+            const barColor = score >= 0.7 ? 'var(--danger)' : score >= 0.4 ? 'var(--warning)' : 'var(--accent)';
+
+            let html = '';
+            html += `<div class="verdict-banner">
+                        <div class="verdict-badge verdict-${verdict}">${verdict}</div>
+                        <div style="flex:1">
+                            <div class="risk-bar-wrap">
+                                <div class="risk-bar-label"><span>Threat Confidence</span><span>${displayScore}%</span></div>
+                                <div class="risk-bar-track"><div class="risk-bar-fill" style="width:${displayScore}%;background:${barColor}"></div></div>
+                            </div>
+                        </div>
+                    </div>`;
+
+            if (data.aiAnalysis && data.aiAnalysis.explanation) {
+                html += `<div class="ai-block">
+                            <div class="ai-block-title"><i class="fas fa-robot"></i> Gemini AI Analysis</div>
+                            <p>${data.aiAnalysis.explanation}</p>
+                         </div>`;
+            } else if (data.explanation) {
+                html += `<div class="ai-block" style="border-left-color: var(--secondary); background: rgba(255, 0, 255, 0.05);">
+                            <div class="ai-block-title" style="color: var(--secondary);"><i class="fas fa-brain"></i> Machine Learning Insight</div>
+                            <p>${data.explanation}</p>
+                         </div>`;
+            }
+
+            if (data.findings && data.findings.length) {
+                html += `<ul class="findings-list">`;
+                data.findings.forEach(f => { html += `<li><i class="fas fa-info-circle"></i><span>${f}</span></li>`; });
+                html += `</ul>`;
+            }
+
+            box.innerHTML = html;
+            box.classList.add('show');
+        }
+
+        function renderSSLResult(data) {
+            const box = document.getElementById('result-ssl');
+            const verdict = (data.verdict || 'clean').toLowerCase();
+            const score = data.score || 0;
+            const displayScore = Math.round(score * 100);
+            const barColor = score >= 0.7 ? 'var(--danger)' : score >= 0.4 ? 'var(--warning)' : 'var(--accent)';
+
+            let html = '';
+            html += `<div class="verdict-banner">
+                        <div class="verdict-badge verdict-${verdict}">${verdict}</div>
+                        <div style="flex:1">
+                            <div class="risk-bar-wrap">
+                                <div class="risk-bar-label"><span>Threat Confidence</span><span>${displayScore}%</span></div>
+                                <div class="risk-bar-track"><div class="risk-bar-fill" style="width:${displayScore}%;background:${barColor}"></div></div>
+                            </div>
+                        </div>
+                    </div>`;
+
+            if (data.certificate) {
+                const cert = data.certificate;
+                const daysLeft = cert.daysUntilExpiry;
+                const expiryColor = daysLeft < 14 ? 'var(--danger)' : daysLeft < 30 ? 'var(--warning)' : 'var(--success)';
+                html += `<div class="cert-grid">
+                            <div class="cert-item"><div class="label">Subject</div><div class="value">${cert.subject || 'N/A'}</div></div>
+                            <div class="cert-item"><div class="label">Issuer</div><div class="value">${cert.issuer || 'N/A'}</div></div>
+                            <div class="cert-item"><div class="label">Expiry</div><div class="value" style="color:${expiryColor}">${cert.validTo} (${daysLeft}d left)</div></div>
+                         </div>`;
+            }
+
+            if (data.aiAnalysis && data.aiAnalysis.explanation) {
+                html += `<div class="ai-block">
+                            <div class="ai-block-title"><i class="fas fa-robot"></i> Gemini Assessment</div>
+                            <p>${data.aiAnalysis.explanation}</p>
+                         </div>`;
+            }
+
+            if (data.findings && data.findings.length) {
+                html += `<ul class="findings-list">`;
+                data.findings.forEach(f => { html += `<li><i class="fas fa-shield-halved"></i><span>${f}</span></li>`; });
+                html += `</ul>`;
+            }
+            box.innerHTML = html;
+            box.classList.add('show');
+        }
+
+        function renderHeadersResult(data) {
+            const box = document.getElementById('result-headers');
+            if (!data.success) { box.innerHTML = `<p style="color:var(--danger)">${data.error}</p>`; return; }
+            const scoreColor = data.securityScore >= 80 ? 'var(--success)' : data.securityScore >= 60 ? 'var(--warning)' : 'var(--danger)';
+            let html = `<div style="display:flex;align-items:center;gap:30px;margin-bottom:20px;background:var(--bg-card2);padding:20px;border-radius:12px;border:1px solid var(--border)">
+                            <div class="grade-circle" style="color:${scoreColor}">${data.grade}</div>
+                            <div>
+                                <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;">Security Score</div>
+                                <div style="font-family:var(--font-display);font-size:2rem;color:${scoreColor}">${data.securityScore}</div>
+                            </div>
+                        </div>`;
+            
+            if (data.aiAnalysis && data.aiAnalysis.explanation) {
+                html += `<div class="ai-block">
+                            <div class="ai-block-title"><i class="fas fa-robot"></i> Gemini AI Analysis</div>
+                            <p>${data.aiAnalysis.explanation}</p>
+                         </div>`;
+            }
+
+            if (data.findings && data.findings.length) {
+                html += `<ul class="findings-list">`;
+                data.findings.forEach(f => { html += `<li><i class="fas fa-check-shield"></i><span>${f}</span></li>`; });
+                html += `</ul>`;
+            }
+            box.innerHTML = html;
+            box.classList.add('show');
+        }
+
+        function renderDNSResult(data) {
+            const box = document.getElementById('result-dns');
+            const verdict = (data.verdict || 'clean').toLowerCase();
+            const score = data.score || 0;
+            const displayScore = Math.round(score * 100);
+            const barColor = score >= 0.7 ? 'var(--danger)' : score >= 0.4 ? 'var(--warning)' : 'var(--accent)';
+
+            let html = `<div class="verdict-banner">
+                            <div class="verdict-badge verdict-${verdict}">${verdict}</div>
+                            <div style="flex:1">
+                                <div class="risk-bar-wrap">
+                                    <div class="risk-bar-label"><span>Security Confidence</span><span>${displayScore}%</span></div>
+                                    <div class="risk-bar-track"><div class="risk-bar-fill" style="width:${displayScore}%;background:${barColor}"></div></div>
+                                </div>
+                            </div>
+                        </div>`;
+            if (data.aiAnalysis && data.aiAnalysis.explanation) {
+                html += `<div class="ai-block"><div class="ai-block-title"><i class="fas fa-robot"></i> Gemini Analysis</div><p>${data.aiAnalysis.explanation}</p></div>`;
+            } else if (data.label || data.Label) {
+                const label = data.Label || data.label;
+                let reasonsHtml = '';
+                if (data.Reason && Array.isArray(data.Reason) && data.Reason.length > 0) {
+                    reasonsHtml = data.Reason.map(r => `<div style="margin-bottom:4px;">${r}</div>`).join('');
+                } else {
+                    reasonsHtml = data.verdict === 'malicious' ? '🚨 يظهر هذا النطاق أنماطًا نموذجية للخوارزميات الخبيثة لتوليد النطاقات (DGA).' : '✅ يتبع هيكل هذا النطاق أنماط التسمية المشروعة.';
+                }
+                html += `<div class="ai-block" style="border-left-color: var(--secondary); background: rgba(255, 0, 255, 0.05);">
+                            <div class="ai-block-title" style="color: var(--secondary);"><i class="fas fa-brain"></i> تصنيف نموذج تعلم الآلة: ${label}</div>
+                            <div style="margin-top: 8px;">${reasonsHtml}</div>
+                         </div>`;
+            }
+
+            if (data.findings && data.findings.length) {
+                html += `<ul class="findings-list">`;
+                data.findings.forEach(f => { html += `<li><i class="fas fa-dna"></i><span>${f}</span></li>`; });
+                html += `</ul>`;
+            }
+            if (data.records) {
+                html += `<div style="margin-top:20px"><div class="ai-block-title">Raw Records</div><div class="records-pre">${JSON.stringify(data.records, null, 2)}</div></div>`;
+            }
+            box.innerHTML = html;
+            box.classList.add('show');
+        }
+
+        // Event Handlers
+        document.getElementById('btn-ip-scan').addEventListener('click', async () => {
+            const ip = document.getElementById('input-ip').value.trim();
+            if (!ip) return toast('Enter an IP', 'error');
+            const methodInput = document.querySelector('input[name="ip-method"]:checked');
+            if (!methodInput) return toast('Please select an analysis method (API or ML)', 'error');
+            const method = methodInput.value;
+            showLoading('ip');
+            try {
+                const data = await apiPost(method === 'api' ? '/network/ip' : '/network/predict', { ip });
+                hideLoading('ip'); renderGenericResult('result-ip', data); toast('Analysis complete');
+            } catch (e) { hideLoading('ip'); toast(e.message, 'error'); }
+        });
+
+        document.getElementById('btn-dns-scan').addEventListener('click', async () => {
+            const domain = document.getElementById('input-dns').value.trim();
+            if (!domain) return toast('Enter a domain', 'error');
+            const methodInput = document.querySelector('input[name="dns-method"]:checked');
+            const method = methodInput ? methodInput.value : 'api';
+            showLoading('dns');
+            try {
+                const data = await apiPost(method === 'api' ? '/network/dns' : '/network/predict-dns', { domain });
+                hideLoading('dns'); renderDNSResult(data); toast('DNS analysis complete');
+            } catch (e) { hideLoading('dns'); toast(e.message, 'error'); }
+        });
+
+        document.getElementById('btn-ssl-scan').addEventListener('click', async () => {
+            const url = document.getElementById('input-ssl').value.trim();
+            if (!url) return toast('Enter a URL', 'error');
+            showLoading('ssl');
+            try {
+                const data = await apiPost('/network/ssl', { url });
+                hideLoading('ssl'); renderSSLResult(data); toast('SSL check complete');
+            } catch (e) { hideLoading('ssl'); toast(e.message, 'error'); }
+        });
+
+        document.getElementById('btn-headers-scan').addEventListener('click', async () => {
+            const url = document.getElementById('input-headers').value.trim();
+            if (!url) return toast('Enter a URL', 'error');
+            showLoading('headers');
+            try {
+                const data = await apiPost('/network/headers', { url });
+                hideLoading('headers'); renderHeadersResult(data); toast('Headers check complete');
+            } catch (e) { hideLoading('headers'); toast(e.message, 'error'); }
+        });
+
+    </script>
+</body>
+
+</html>

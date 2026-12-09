@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Analyzer</title>
+    <meta name="description"
+        content="Advanced Text Security Analyzer powered by Google Gemini AI. Detect phishing, scams, and malicious text instantly.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-grid"></div>
+    <div class="scanline"></div>
+
+    <!-- Navbar -->
+    <nav class="tool-navbar">
+        <div class="tool-navbar-inner">
+            <a href="/" class="tool-nav-btn" id="navUrlBtn">
+                <i class="fas fa-link"></i>
+                <span>URL Analyzer</span>
+            </a>
+            <a href="/file-analyzer" class="tool-nav-btn" id="navFileBtn">
+                <i class="fas fa-file-shield"></i>
+                <span>File Analyzer</span>
+            </a>
+            <a href="/network-analyzer" class="tool-nav-btn" id="navNetworkBtn">
+                <i class="fas fa-network-wired"></i>
+                <span>Network Analyzer</span>
+            </a>
+            <a href="/text-analyzer" class="tool-nav-btn active" id="navTextBtn">
+                <i class="fas fa-file-alt"></i>
+                <span>Text Analyzer</span>
+            </a>
+            <a href="/email-analyzer" class="tool-nav-btn" id="navEmailBtn">
+                <i class="fas fa-envelope"></i>
+                <span>Email Analyzer</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <img src="logo.jpg" alt="PhishNet AI Logo" class="logo-img">
+            <span class="logo-text">PhishNet <span class="logo-accent">AI</span></span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1 class="hero-title">
+                <span class="glitch" data-text="Text Analyzer">Text Analyzer</span>
+            </h1>
+            <p class="hero-subtitle">Detect phishing, scams, and manipulation in text</p>
+        </section>
+
+        <!-- Scan Form -->
+        <section class="scan-section">
+            <form id="text-form" class="scan-form" style="display: flex; flex-direction: column; gap: 15px; max-width: 800px; margin: 0 auto;">
+                <!-- Engine Selector -->
+                <div class="engine-selector" style="display: flex; justify-content: center; gap: 15px; margin-bottom: 10px;">
+                    <label class="engine-radio">
+                        <input type="radio" name="engine" value="api" checked>
+                        <span><i class="fas fa-robot"></i> AI Analysis</span>
+                    </label>
+                    <label class="engine-radio">
+                        <input type="radio" name="engine" value="ml">
+                        <span><i class="fas fa-brain"></i> ML Model</span>
+                    </label>
+                </div>
+
+                <!-- Analysis Type Selector -->
+                <div class="type-selector" style="display: flex; justify-content: center; gap: 15px; margin-bottom: 10px;">
+                    <label class="engine-radio">
+                        <input type="radio" name="analysisType" value="text" checked>
+                        <span><i class="fas fa-comment-alt"></i> Text / Message</span>
+                    </label>
+                    <label class="engine-radio">
+                        <input type="radio" name="analysisType" value="company">
+                        <span><i class="fas fa-building"></i> Company Name</span>
+                    </label>
+                </div>
+
+                <textarea id="text-input" class="url-input"
+                    placeholder="Paste suspicious emails, messages, or text content here... e.g. 'Urgent: Your account will be suspended in 24 hours. Click here to verify.'"
+                    spellcheck="false" required style="height: 180px; resize: vertical; border-radius: 12px; padding: 15px; font-family: inherit; font-size: 1rem;"></textarea>
+                <div style="display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); font-size: 0.85rem; padding: 0 5px;">
+                    <span id="char-count">0 / 10000</span>
+                    <button type="button" id="clear-text-btn" class="clear-btn">
+                        <i class="fas fa-eraser"></i> Clear Text
+                    </button>
+                </div>
+                <button type="submit" id="scan-btn" class="scan-btn" style="align-self: center; padding: 15px 40px; margin-top: 10px;">
+                    <i class="fas fa-search"></i>
+                    <span>Analyze Text</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div id="loading" class="loading hidden">
+            <div class="loading-ring"></div>
+            <p class="loading-text">Analyzing Text<span class="dots">...</span></p>
+        </div>
+
+        <!-- Result Section -->
+        <section id="result-section" class="result-section hidden">
+
+            <!-- Verdict Banner -->
+            <div id="verdict-banner" class="verdict-banner">
+                <div class="verdict-icon-wrap">
+                    <i id="verdict-icon" class="fas fa-shield-alt"></i>
+                </div>
+                <div class="verdict-text-wrap">
+                    <div class="verdict-label">Verdict</div>
+                    <div id="verdict-text" class="verdict-value">—</div>
+                </div>
+                <div class="verdict-score-wrap">
+                    <div class="verdict-label">Risk Score</div>
+                    <div id="score-value" class="verdict-score">—</div>
+                </div>
+                <div class="ai-badge-result" id="ai-enhanced-badge">
+                    <i class="fas fa-robot"></i> AI Enhanced
+                </div>
+            </div>
+
+            <!-- AI Analysis Panel -->
+            <div id="ai-panel" class="panel">
+                <div class="panel-header">
+                    <i class="fas fa-robot"></i> AI Analysis & Insights
+                </div>
+                <div id="ai-explanation" class="panel-body"></div>
+                <div id="ai-threats" class="threats-grid"></div>
+                <div id="ai-recommendations" class="recommendations"></div>
+            </div>
+
+            <!-- Scan Again Button -->
+            <div class="actions">
+                <button id="scan-again-btn" class="btn-secondary">
+                    <i class="fas fa-redo"></i> Analyze Another Text
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Developed by <span class="team-name">CRYPTO DELTA TEAM</span></p>
+            <div class="footer-bottom">&copy; 2026 PhishNet AI — All Rights Reserved</div>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

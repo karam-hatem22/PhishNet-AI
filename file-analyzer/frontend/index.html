@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> File Analyzer</title>
+    <meta name="description"
+        content="Advanced File Security Analyzer powered by Gemini AI & ML. Detect malware in uploaded files instantly.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-grid"></div>
+    <div class="scanline"></div>
+
+    <!-- Navbar -->
+    <nav class="tool-navbar">
+        <div class="tool-navbar-inner">
+            <a href="/" class="tool-nav-btn" id="navUrlBtn">
+                <i class="fas fa-link"></i>
+                <span>URL Analyzer</span>
+            </a>
+            <a href="/file-analyzer" class="tool-nav-btn active" id="navFileBtn">
+                <i class="fas fa-file-shield"></i>
+                <span>File Analyzer</span>
+            </a>
+            <a href="/network-analyzer" class="tool-nav-btn" id="navNetworkBtn">
+                <i class="fas fa-network-wired"></i>
+                <span>Network Analyzer</span>
+            </a>
+            <a href="/text-analyzer" class="tool-nav-btn" id="navTextBtn">
+                <i class="fas fa-file-alt"></i>
+                <span>Text Analyzer</span>
+            </a>
+            <a href="/email-analyzer" class="tool-nav-btn" id="navEmailBtn">
+                <i class="fas fa-envelope"></i>
+                <span>Email Analyzer</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <img src="logo.jpg" alt="PhishNet AI Logo" class="logo-img">
+            <span class="logo-text">PhishNet <span class="logo-accent">AI</span></span>
+        </div>
+
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1 class="hero-title">
+                <span class="glitch" data-text="File Analyzer">File Analyzer</span>
+            </h1>
+            <p class="hero-subtitle">Detect malware & suspicious files </p>
+        </section>
+
+        <!-- Upload Section -->
+        <section class="scan-section">
+            <!-- Engine Selector -->
+            <div class="engine-selector">
+                <label class="engine-radio">
+                    <input type="radio" name="engine" value="api">
+                    <span><i class="fas fa-network-wired"></i> API </span>
+                </label>
+                <label class="engine-radio">
+                    <input type="radio" name="engine" value="ml">
+                    <span><i class="fas fa-brain"></i> Machine Learning Model</span>
+                </label>
+            </div>
+
+            <!-- Upload Zone -->
+            <div class="upload-zone" id="uploadZone">
+                <i class="fas fa-cloud-arrow-up upload-zone-icon"></i>
+                <h2 class="upload-title">Drop your file here</h2>
+                <p class="upload-sub">or click to browse — max 50 MB</p>
+                <div class="upload-types">
+                    <span class="type-badge exe">EXE</span>
+                    <span class="type-badge dll">DLL</span>
+                    <span class="type-badge pdf">PDF</span>
+                    <span class="type-badge doc">DOC</span>
+                    <span class="type-badge zip">ZIP</span>
+                    <span class="type-badge any">+ Any</span>
+                </div>
+                <input type="file" id="fileInput" hidden />
+                <button class="browse-btn" id="browseBtn">
+                    <i class="fas fa-folder-open"></i> Browse File
+                </button>
+            </div>
+
+            <!-- Selected File Info -->
+            <div class="file-info-card" id="fileInfoCard" style="display:none">
+                <div class="file-meta">
+                    <div class="file-icon" id="fileIcon"><i class="fas fa-file"></i></div>
+                    <div class="file-details">
+                        <p class="file-name" id="fileName">filename.exe</p>
+                        <p class="file-size" id="fileSize">0 KB</p>
+                    </div>
+                    <button class="clear-file-btn" id="clearBtn"><i class="fas fa-xmark"></i></button>
+                </div>
+                <button class="scan-btn" id="analyzeBtn">
+                    <i class="fas fa-search"></i>
+                    <span id="analyzeBtnText">Analyze File</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div id="loading" class="loading hidden">
+            <div class="loading-ring"></div>
+            <p class="loading-text">Analyzing file<span class="dots">...</span></p>
+        </div>
+
+        <!-- Result Section -->
+        <section id="result-section" class="result-section hidden">
+
+            <!-- Verdict Banner -->
+            <div id="verdict-banner" class="verdict-banner">
+                <div class="verdict-icon-wrap">
+                    <i id="verdict-icon" class="fas fa-shield-alt"></i>
+                </div>
+                <div class="verdict-text-wrap">
+                    <div class="verdict-label">Verdict</div>
+                    <div id="verdict-text" class="verdict-value">—</div>
+                </div>
+                <div class="verdict-score-wrap">
+                    <div class="verdict-label">Confidence</div>
+                    <div id="score-value" class="verdict-score">—</div>
+                </div>
+                <div class="ai-badge-result hidden" id="ai-enhanced-badge">
+                    <i class="fas fa-robot"></i> AI Enhanced
+                </div>
+            </div>
+
+            <!-- File Meta Info -->
+            <div id="file-meta" class="url-meta"></div>
+
+            <!-- AI Analysis Panel -->
+            <div id="ai-panel" class="panel hidden">
+                <div class="panel-header">
+                    <i class="fas fa-robot"></i> AI Analysis
+                </div>
+                <div id="ai-explanation" class="panel-body"></div>
+                <div id="ai-threats" class="threats-grid"></div>
+                <div id="ai-recommendations" class="recommendations"></div>
+            </div>
+
+            <!-- Findings Panel -->
+            <div id="findings-panel" class="panel hidden">
+                <div class="panel-header">
+                    <i class="fas fa-list-ul"></i> Detailed Findings
+                </div>
+                <ul id="findings-list" class="findings-list"></ul>
+            </div>
+
+            <!-- ML Prediction Panel -->
+            <div id="ml-panel" class="panel hidden">
+                <div class="panel-header" style="color: var(--warning);">
+                    <i class="fas fa-brain"></i> ML Model Prediction Details
+                </div>
+                <div id="ml-details" class="panel-body text-center" style="font-size: 1.1rem; padding: 20px;"></div>
+            </div>
+
+            <!-- File Details Panel -->
+            <div id="file-details-panel" class="panel hidden">
+                <div class="panel-header">
+                    <i class="fas fa-file-lines"></i> File Details
+                </div>
+                <div class="file-detail-grid" id="fileDetailGrid"></div>
+            </div>
+
+            <!-- Scan Again Button -->
+            <div class="actions">
+                <button id="clear-btn" class="btn-secondary">
+                    <i class="fas fa-redo"></i> Analyze Another File
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Developed by <span class="team-name">CRYPTO DELTA TEAM</span></p>
+            <div class="footer-bottom">&copy; 2026 PhishNet AI — All Rights Reserved</div>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

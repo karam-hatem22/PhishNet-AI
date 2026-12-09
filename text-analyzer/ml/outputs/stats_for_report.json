@@ -1,0 +1,47 @@
+{
+  "orig_entropy": 2.3219280948873626,
+  "aug_entropy": 2.3219280948873626,
+  "ks_stat_len": 0.03630952380952381,
+  "ks_p_len": 0.03917915792058589,
+  "w_dist_len": 1.0174206349206347,
+  "ks_stat_wc": 0.017063492063492062,
+  "ks_p_wc": 0.7745328719585177,
+  "w_dist_wc": 0.11507936507936545,
+  "mean_shift_len": 0.025693395457027476,
+  "mean_shift_wc": 0.01622393404492962,
+  "train_len": 8400,
+  "val_len": 1800,
+  "test_len": 1800,
+  "total_aug": 12000,
+  "train_class_dist": {
+    "threat": 1708,
+    "normal": 1701,
+    "hacking": 1687,
+    "phishing": 1659,
+    "abuse": 1645
+  },
+  "val_class_dist": {
+    "abuse": 383,
+    "phishing": 372,
+    "hacking": 363,
+    "normal": 352,
+    "threat": 330
+  },
+  "test_class_dist": {
+    "abuse": 372,
+    "phishing": 369,
+    "threat": 362,
+    "hacking": 350,
+    "normal": 347
+  },
+  "orig_text_len_mean": 21.315,
+  "orig_text_len_std": 5.941119817885266,
+  "aug_text_len_mean": 39.30475,
+  "aug_text_len_std": 12.892021865860135,
+  "orig_word_mean": 3.9869,
+  "orig_word_std": 1.0379962107895007,
+  "aug_word_mean": 6.909166666666667,
+  "aug_word_std": 2.2994615164920043,
+  "orig_samples": 10000,
+  "orig_unique": 75
+}
