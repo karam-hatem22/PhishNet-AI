@@ -36,3 +36,16 @@ network-analyzer/ml/UNSW-NB15_1.csv
 *.log
 .DS_Store
 Thumbs.db
+
+# Jupyter checkpoints and IDE folders
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+.vscode/
+.idea/
+*.swp
+
+# Local notes and keys
+*.pem
+*.key
+.env.local
+.env.*.local
